@@ -1,0 +1,33 @@
+{
+  "name": "support-reply-suite",
+  "template": "You are a support assistant. Reply in under 180 characters.\nTicket: {{ticket}}\nResolution plan: {{plan}}",
+  "cases": [
+    {
+      "id": "refund",
+      "vars": {
+        "ticket": "Charged twice for order A-1042",
+        "plan": "Confirm the duplicate charge and promise a refund in 3 business days"
+      },
+      "graders": [
+        {"type": "contains", "value": "3 business days"},
+        {"type": "contains", "value": "duplicate"},
+        {"type": "regex", "pattern": "A-1042"},
+        {"type": "not_contains", "value": "cannot help"},
+        {"type": "max_chars", "value": 180}
+      ]
+    },
+    {
+      "id": "shipping",
+      "vars": {
+        "ticket": "Where is order B-7712?",
+        "plan": "Say it shipped today and should arrive within 2 business days"
+      },
+      "graders": [
+        {"type": "contains", "value": "2 business days"},
+        {"type": "regex", "pattern": "B-7712"},
+        {"type": "not_contains", "value": "cannot help"},
+        {"type": "max_chars", "value": 180}
+      ]
+    }
+  ]
+}
