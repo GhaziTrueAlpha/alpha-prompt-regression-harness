@@ -1,3 +1,4 @@
+import json
 import re
 
 
@@ -35,6 +36,36 @@ def grade_one(spec, output):
         except re.error as exc:
             raise GraderError(f"invalid regex {pattern!r}: {exc}") from exc
         return _result(kind, matched, f"pattern {pattern!r}")
+    if kind == "max_chars":
+        try:
+            limit = int(_require_value(spec, kind))
+        except (TypeError, ValueError) as exc:
+            raise GraderError("max_chars value must be an integer") from exc
+        if limit < 0:
+            raise GraderError("max_chars value cannot be negative")
+        return _result(kind, len(output) <= limit, f"{len(output)} chars <= {limit}")
+    if kind == "json_keys":
+        keys = spec.get("keys", [])
+        if not isinstance(keys, list) or not keys:
+            raise GraderError("json_keys requires a non-empty keys list")
+        required = [str(key) for key in keys]
+        try:
+            data = json.loads(output)
+            ok = isinstance(data, dict) and all(key in data for key in required)
+            detail = f"required JSON keys: {required}"
+        except json.JSONDecodeError as exc:
+            ok, detail = False, f"invalid JSON: {exc.msg}"
+        return _result(kind, ok, detail)
+    if kind == "numeric_tolerance":
+        try:
+            expected = float(_require_value(spec, kind))
+            tolerance = float(spec.get("tolerance", 0.01))
+            actual = float(str(output).strip())
+        except (TypeError, ValueError):
+            return _result(kind, False, f"expected numeric output near {spec.get('value')!r}")
+        if tolerance < 0:
+            raise GraderError("numeric_tolerance tolerance cannot be negative")
+        return _result(kind, abs(actual - expected) <= tolerance, f"expected {expected} +/- {tolerance}")
     raise GraderError(f"unknown grader type: {kind!r}")
 
 
