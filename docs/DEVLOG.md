@@ -9,3 +9,6 @@
 ## v0.7.0 — 2024-01-10
 - record prompt-harness: add core text and regex graders with result details implementation notes in DEVLOG
 
+## v0.10.0 — 2025-06-27
+- document prompt-harness: add suite loader and render-provide-grade runner implementation notes in DEVLOG
+
