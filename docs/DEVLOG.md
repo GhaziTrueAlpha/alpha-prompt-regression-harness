@@ -12,3 +12,6 @@
 ## v0.10.0 — 2025-06-27
 - document prompt-harness: add suite loader and render-provide-grade runner implementation notes in DEVLOG
 
+## v0.12.0 — 2025-08-13
+- expand prompt-harness: add Markdown and JSON report renderer plus first CLI run implementation notes in DEVLOG
+
