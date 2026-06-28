@@ -15,3 +15,6 @@
 ## v0.12.0 — 2025-08-13
 - expand prompt-harness: add Markdown and JSON report renderer plus first CLI run implementation notes in DEVLOG
 
+## v0.14.0 — 2026-06-28
+- outline prompt-harness: add golden baseline diffing, atomic baseline updates, and golden fixture...
+
