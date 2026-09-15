@@ -34,18 +34,52 @@ def load_suite(path):
     return suite
 
 
-def run_suite(suite, provider):
+def load_baseline(path):
+    path = Path(path)
+    if not path.exists():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SuiteError(f"cannot read baseline {path}: {exc}") from exc
+    if not isinstance(data, dict):
+        raise SuiteError("baseline must be a JSON object keyed by case id")
+    return data
+
+
+def write_baseline(path, report):
+    payload = {item["id"]: item["output"] for item in report["results"]}
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    temp = target.with_suffix(target.suffix + ".tmp")
+    temp.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    temp.replace(target)
+
+
+def run_suite(suite, provider, baseline=None):
     results = []
     for case in suite["cases"]:
         prompt = render(suite["template"], case["vars"])
         output = provider.complete(prompt, case)
         grades = grade_all(case["graders"], output)
-        results.append({"id": case["id"], "prompt": prompt, "output": output, "grades": grades, "baseline": None, "passed": all(grade["passed"] for grade in grades)})
+        graders_ok = all(grade["passed"] for grade in grades)
+        baseline_diff = None
+        baseline_ok = True
+        if baseline is not None:
+            if case["id"] not in baseline:
+                baseline_ok = False
+                baseline_diff = {"status": "missing", "expected": None, "actual": output}
+            elif baseline[case["id"]] != output:
+                baseline_ok = False
+                baseline_diff = {"status": "changed", "expected": baseline[case["id"]], "actual": output}
+            else:
+                baseline_diff = {"status": "match"}
+        results.append({"id": case["id"], "prompt": prompt, "output": output, "grades": grades, "baseline": baseline_diff, "passed": graders_ok and baseline_ok})
     summary = {
         "suite": suite.get("name", "unnamed"),
         "cases": len(results),
         "passed": sum(1 for item in results if item["passed"]),
         "failed": sum(1 for item in results if not item["passed"]),
-        "baseline_checked": False,
+        "baseline_checked": baseline is not None,
     }
     return {"summary": summary, "results": results}
