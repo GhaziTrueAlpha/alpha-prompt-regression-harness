@@ -18,3 +18,6 @@
 ## v0.14.0 — 2026-06-28
 - outline prompt-harness: add golden baseline diffing, atomic baseline updates, and golden fixture...
 
+## v0.17.0 — 2026-10-20
+- document prompt-harness: add baseline diff, update-baseline, and CLI integration tests implementation...
+

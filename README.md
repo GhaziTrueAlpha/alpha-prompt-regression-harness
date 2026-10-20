@@ -4,15 +4,15 @@
 
 **Stack:** Gen AI
 
-**Status:** v0.14.0 development checkpoint (2026-06-28)
+**Status:** v0.17.0 development checkpoint (2026-10-20)
 
 ## Recent checkpoints
-- v0.9.0 (2025-06-17): prompt-harness: add max_chars, JSON key, and numeric tolerance graders
-- v0.10.0 (2025-06-27): document prompt-harness: add suite loader and render-provide-grade runner implementation notes in DEVLOG
-- v0.11.0 (2025-08-05): prompt-harness: add suite loader and render-provide-grade runner
 - v0.12.0 (2025-08-13): expand prompt-harness: add Markdown and JSON report renderer plus first CLI run implementation notes in DEVLOG
 - v0.13.0 (2026-06-24): prompt-harness: add Markdown and JSON report renderer plus first CLI run
 - v0.14.0 (2026-06-28): outline prompt-harness: add golden baseline diffing, atomic baseline updates, and golden fixture...
+- v0.15.0 (2026-09-15): prompt-harness: add golden baseline diffing, atomic baseline updates, and golden fixture
+- v0.16.0 (2026-10-13): prompt-harness: add template, provider, grader, and suite tests
+- v0.17.0 (2026-10-20): document prompt-harness: add baseline diff, update-baseline, and CLI integration tests implementation...
 
 ## Next milestone
-- v0.15.0: prompt-harness: add golden baseline diffing, atomic baseline updates, and golden fixture
+- v0.18.0: prompt-harness: add baseline diff, update-baseline, and CLI integration tests
