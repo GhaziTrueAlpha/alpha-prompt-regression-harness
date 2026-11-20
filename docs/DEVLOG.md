@@ -21,3 +21,6 @@
 ## v0.17.0 — 2026-10-20
 - document prompt-harness: add baseline diff, update-baseline, and CLI integration tests implementation...
 
+## v0.19.0 — 2026-11-20
+- prepare prompt-harness: add edge-case tests for suite validation, missing baselines, and update guards...
+
